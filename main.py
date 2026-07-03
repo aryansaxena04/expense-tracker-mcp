@@ -19,7 +19,7 @@ def init_db():
     Base.metadata.create_all(bind=engine)
     print("Database created successfully")
 
-init_db() #initialization of database 
+
 
 
 @mcp.tool()
@@ -73,4 +73,5 @@ def list_expense(start_date:str,end_date):
         db.close()
 
 if __name__ == "__main__":
+    init_db() #initialization of database 
     mcp.run(transport="http",host="0.0.0.0",port=8000)
